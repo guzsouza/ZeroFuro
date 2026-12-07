@@ -31,12 +31,13 @@ export function TransactionItem({ transaction, onPress }: TransactionItemProps) 
         <Icon name={isIncome ? 'income' : 'expense'} color={color} size={16} />
       </View>
       <View style={styles.info}>
-        <ThemedText numberOfLines={1}>{transaction.description}</ThemedText>
+        <ThemedText numberOfLines={2}>{transaction.description}</ThemedText>
+        {/* Short date first ("06/12"), so it stays visible when the category is long. */}
         <ThemedText type="small" themeColor="textSecondary" numberOfLines={1}>
-          {transaction.category?.name ?? 'Sem categoria'} · {isoToDisplayDate(transaction.date)}
+          {isoToDisplayDate(transaction.date).slice(0, 5)} · {transaction.category?.name ?? 'Sem categoria'}
         </ThemedText>
       </View>
-      <ThemedText type="smallBold" style={{ color }}>
+      <ThemedText type="smallBold" style={[styles.amount, { color }]}>
         {sign} {formatCurrency(Number(transaction.amount))}
       </ThemedText>
     </Pressable>
@@ -62,6 +63,9 @@ const styles = StyleSheet.create({
   info: {
     flex: 1,
     gap: Spacing.half,
+  },
+  amount: {
+    flexShrink: 0,
   },
   pressed: {
     opacity: 0.75,
