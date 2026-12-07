@@ -117,7 +117,7 @@ export const Themes: Record<ThemeName, Theme> = {
 };
 
 export const ThemeOptions: { name: ThemeName; label: string; description: string }[] = [
-  { name: 'default', label: 'Padrão', description: 'Roxo com cartões translúcidos' },
+  { name: 'default', label: 'Padrão', description: 'Roxo, estilo vidro' },
   { name: 'light', label: 'Claro', description: 'Fundo claro' },
   { name: 'dark', label: 'Escuro', description: 'Fundo escuro' },
 ];

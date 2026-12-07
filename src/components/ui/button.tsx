@@ -28,7 +28,9 @@ export function Button({
 
   const background =
     variant === 'primary' ? theme.primary : variant === 'danger' ? theme.expense : theme.backgroundElement;
-  const textColor = variant === 'secondary' ? theme.text : theme.onPrimary;
+  // The expense color is a light pink in the dark themes, so danger buttons get dark text there.
+  const textColor =
+    variant === 'secondary' ? theme.text : variant === 'danger' && theme.dark ? '#1A1033' : theme.onPrimary;
   const isDisabled = !!disabled || !!loading;
 
   return (
