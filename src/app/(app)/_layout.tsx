@@ -30,6 +30,10 @@ export default function AppLayout() {
         name="product/[id]/edit"
         options={{ title: 'Editar produto', presentation: 'modal' }}
       />
+      <Stack.Screen
+        name="product/[id]/movement"
+        options={{ title: 'Movimentar estoque', presentation: 'modal' }}
+      />
     </Stack>
   );
 }
