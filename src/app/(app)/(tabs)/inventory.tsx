@@ -1,9 +1,11 @@
+import { router } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
 
 import { ProductItem } from '@/components/product-item';
 import { Screen } from '@/components/screen';
 import { ThemedText } from '@/components/themed-text';
+import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Chip } from '@/components/ui/chip';
 import { SearchField } from '@/components/ui/search-field';
@@ -33,9 +35,12 @@ export default function InventoryScreen() {
 
   return (
     <Screen withTabBar>
-      <ThemedText type="subtitle" accessibilityRole="header">
-        Estoque
-      </ThemedText>
+      <View style={styles.header}>
+        <ThemedText type="subtitle" accessibilityRole="header">
+          Estoque
+        </ThemedText>
+        <Button title="Produto" icon="add" compact onPress={() => router.push('/product/new')} />
+      </View>
 
       <Card>
         <View style={styles.totals}>
@@ -87,6 +92,7 @@ export default function InventoryScreen() {
             title="Nenhum produto cadastrado"
             message="Cadastre os produtos que você vende para acompanhar o estoque."
           />
+          <Button title="Cadastrar produto" icon="add" onPress={() => router.push('/product/new')} />
         </Card>
       ) : null}
 
@@ -102,7 +108,11 @@ export default function InventoryScreen() {
 
       <View style={styles.list}>
         {visible.map((product) => (
-          <ProductItem key={product.id} product={product} />
+          <ProductItem
+            key={product.id}
+            product={product}
+            onPress={() => router.push({ pathname: '/product/[id]', params: { id: product.id } })}
+          />
         ))}
       </View>
     </Screen>
@@ -110,6 +120,11 @@ export default function InventoryScreen() {
 }
 
 const styles = StyleSheet.create({
+  header: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
   totals: {
     flexDirection: 'row',
     gap: Spacing.three,

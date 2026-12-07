@@ -1,4 +1,4 @@
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
 import { Icon } from '@/components/ui/icon';
@@ -12,14 +12,14 @@ const LABELS: Record<Exclude<StockStatus, 'ok'>, string> = {
 };
 
 /** "Sem estoque" / "Estoque baixo" pill. Renders nothing when the stock is fine. */
-export function StockBadge({ status }: { status: StockStatus }) {
+export function StockBadge({ status, style }: { status: StockStatus; style?: StyleProp<ViewStyle> }) {
   const theme = useTheme();
   if (status === 'ok') return null;
 
   const color = status === 'out' ? theme.expense : theme.warning;
 
   return (
-    <View style={[styles.badge, { borderColor: color }]}>
+    <View style={[styles.badge, { borderColor: color }, style]}>
       <Icon name="warning" color={color} size={12} />
       <ThemedText type="small" style={[styles.text, { color }]}>
         {LABELS[status]}
