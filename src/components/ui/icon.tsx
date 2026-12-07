@@ -39,6 +39,12 @@ const ICONS = {
   savings: symbol('banknote.fill', 'savings'),
   insights: symbol('sparkles', 'insights'),
   info: symbol('info.circle.fill', 'info'),
+  plans: symbol('crown.fill', 'workspace_premium'),
+  ai: symbol('sparkles', 'auto_awesome'),
+  camera: symbol('camera.fill', 'photo_camera'),
+  chat: symbol('bubble.left.and.bubble.right.fill', 'chat'),
+  calendar: symbol('calendar', 'calendar_month'),
+  download: symbol('arrow.down.doc.fill', 'download'),
 } satisfies Record<string, SymbolName>;
 
 export type IconName = keyof typeof ICONS;

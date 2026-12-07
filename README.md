@@ -19,6 +19,7 @@ Sistema de **gestão financeira e controle de estoque** para MEI (microempreende
 | **Alerta de estoque** | A tela inicial avisa os produtos sem estoque ou abaixo do mínimo, do mais urgente para o menos urgente. |
 | **Relatórios** | Receitas x despesas dos últimos 6 meses, gastos e receitas por categoria, valor do estoque e **faturamento do ano x limite do MEI** (R$ 81.000 em 2026). |
 | **Temas** | Tema padrão roxo (gradiente, cartões translúcidos, controles em pílula), tema claro e tema escuro, escolhidos em Ajustes. |
+| **Planos (escopo do SaaS)** | Tela com os planos futuros: Grátis, Básico (R$ 19,90/mês) e Inteligente com IA (R$ 39,90/mês), com desconto no anual. Ainda não há cobrança: é a proposta de como o ZeroFuro vai funcionar como SaaS. |
 
 ### Telas
 
@@ -33,7 +34,8 @@ Sistema de **gestão financeira e controle de estoque** para MEI (microempreende
 | Cadastro de produto | Criar, editar e excluir produtos |
 | Entrada / saída de estoque | Movimentar o estoque e lançar no financeiro |
 | Relatórios | Gráficos mensais, categorias, faturamento MEI e estoque |
-| Ajustes | Tema, categorias e conta |
+| Ajustes | Plano atual, tema, categorias e conta |
+| Planos | Comparar os planos do futuro SaaS, no mensal ou no anual |
 | Categorias | Ver as padrão e criar, renomear e excluir as próprias |
 
 ### Fluxo de navegação
@@ -47,6 +49,7 @@ Sem sessão                    Com sessão
                            /transaction/new  /transaction/[id]  /product/new   /categories
                                                           /product/[id] ──▶ /product/[id]/movement
                                                                          ──▶ /product/[id]/edit
+                                                                            Ajustes ──▶ /plans
 ```
 
 ## Tecnologias

@@ -8,6 +8,7 @@ import { ThemedText } from '@/components/themed-text';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Icon } from '@/components/ui/icon';
+import { CURRENT_PLAN, PLANS } from '@/constants/plans';
 import { Spacing } from '@/constants/theme';
 import { useAuth } from '@/context/auth';
 import { useTheme } from '@/hooks/use-theme';
@@ -19,6 +20,7 @@ export default function SettingsScreen() {
   const { session, signOut } = useAuth();
   const [fullName, setFullName] = useState<string | null>(null);
   const user = session?.user;
+  const currentPlanName = PLANS.find((p) => p.id === CURRENT_PLAN)?.name ?? 'Grátis';
 
   useEffect(() => {
     if (!user) return;
@@ -43,6 +45,18 @@ export default function SettingsScreen() {
       <ThemedText type="subtitle" accessibilityRole="header">
         Ajustes
       </ThemedText>
+
+      <Card label="Seu plano" icon="plans" style={{ borderColor: theme.link }}>
+        <View style={styles.link}>
+          <View style={styles.flex}>
+            <ThemedText type="heading">{currentPlanName}</ThemedText>
+            <ThemedText type="small" themeColor="textSecondary">
+              Conheça o plano Inteligente, com assistente de IA.
+            </ThemedText>
+          </View>
+          <Button title="Ver planos" icon="plans" compact onPress={() => router.push('/plans')} />
+        </View>
+      </Card>
 
       <Card label="Aparência" icon="palette">
         <ThemePicker />

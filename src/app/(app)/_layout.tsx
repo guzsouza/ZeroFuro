@@ -43,6 +43,7 @@ export default function AppLayout() {
         name="categories/[id]"
         options={{ title: 'Editar categoria', presentation: 'modal' }}
       />
+      <Stack.Screen name="plans" options={{ title: 'Planos' }} />
     </Stack>
   );
 }
