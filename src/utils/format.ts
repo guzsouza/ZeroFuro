@@ -23,11 +23,19 @@ export function formatCurrency(value: number) {
   return currencyFormatter.format(value);
 }
 
-/** "1.234,50" or "1234.50" -> 1234.5 (NaN when invalid) */
+/** "1.234,50", "1234.50" or "1.000" -> number (NaN when empty or invalid) */
 export function parseAmount(text: string) {
   const cleaned = text.replace(/[^\d,.-]/g, '');
-  // Brazilian format uses "," for decimals and "." for thousands.
-  const normalized = cleaned.includes(',') ? cleaned.replace(/\./g, '').replace(',', '.') : cleaned;
+  if (!cleaned) return NaN;
+
+  let normalized = cleaned;
+  if (cleaned.includes(',')) {
+    // Brazilian format: "." separates thousands and "," the decimals.
+    normalized = cleaned.replace(/\./g, '').replace(',', '.');
+  } else if (/^-?\d{1,3}(\.\d{3})+$/.test(cleaned)) {
+    // "1.000" or "12.345.678": dots as thousands separators, no decimals.
+    normalized = cleaned.replace(/\./g, '');
+  }
   return Number(normalized);
 }
 
