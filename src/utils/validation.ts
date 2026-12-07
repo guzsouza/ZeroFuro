@@ -183,3 +183,27 @@ export function validateMovementForm(
     },
   };
 }
+
+/**
+ * Name of a custom category. `existing` are the categories the user can see,
+ * so a name already used by a default or custom category of the same type
+ * is caught before reaching the database.
+ */
+export function validateCategoryName(
+  name: string,
+  type: 'income' | 'expense',
+  existing: { id: string; name: string; type: string }[],
+  editingId?: string,
+): Result<string> {
+  const trimmed = name.trim().replace(/\s+/g, ' ');
+  if (!trimmed) return fail('Informe o nome da categoria.');
+  if (trimmed.length > 40) return fail('O nome pode ter no máximo 40 caracteres.');
+
+  const key = trimmed.toLocaleLowerCase('pt-BR');
+  const duplicate = existing.some(
+    (c) => c.id !== editingId && c.type === type && c.name.trim().toLocaleLowerCase('pt-BR') === key,
+  );
+  if (duplicate) return fail('Já existe uma categoria com este nome.');
+
+  return { ok: true, value: trimmed };
+}

@@ -34,6 +34,15 @@ export default function AppLayout() {
         name="product/[id]/movement"
         options={{ title: 'Movimentar estoque', presentation: 'modal' }}
       />
+      <Stack.Screen name="categories/index" options={{ title: 'Categorias' }} />
+      <Stack.Screen
+        name="categories/new"
+        options={{ title: 'Nova categoria', presentation: 'modal' }}
+      />
+      <Stack.Screen
+        name="categories/[id]"
+        options={{ title: 'Editar categoria', presentation: 'modal' }}
+      />
     </Stack>
   );
 }
