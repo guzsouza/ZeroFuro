@@ -1,16 +1,17 @@
 import { useEffect, useState } from 'react';
-import { StyleSheet } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { Screen } from '@/components/screen';
+import { ThemePicker } from '@/components/theme-picker';
 import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
 import { Button } from '@/components/ui/button';
+import { Card } from '@/components/ui/card';
 import { Spacing } from '@/constants/theme';
 import { useAuth } from '@/context/auth';
 import { getProfile } from '@/services/profile';
 import { confirmAction, showError } from '@/utils/confirm';
 
-export default function ProfileScreen() {
+export default function SettingsScreen() {
   const { session, signOut } = useAuth();
   const [fullName, setFullName] = useState<string | null>(null);
   const user = session?.user;
@@ -35,31 +36,36 @@ export default function ProfileScreen() {
 
   return (
     <Screen withTabBar>
-      <ThemedText type="subtitle">Perfil</ThemedText>
+      <ThemedText type="subtitle" accessibilityRole="header">
+        Ajustes
+      </ThemedText>
 
-      <ThemedView type="backgroundElement" style={styles.card}>
-        <ThemedText type="small" themeColor="textSecondary">
-          Nome
-        </ThemedText>
-        <ThemedText>{fullName ?? '—'}</ThemedText>
-        <ThemedText type="small" themeColor="textSecondary" style={styles.spaced}>
-          E-mail
-        </ThemedText>
-        <ThemedText>{user?.email}</ThemedText>
-      </ThemedView>
+      <Card label="Aparência" icon="palette">
+        <ThemePicker />
+      </Card>
 
-      <Button title="Sair da conta" variant="danger" onPress={handleSignOut} />
+      <Card label="Conta" icon="person">
+        <View style={styles.field}>
+          <ThemedText type="small" themeColor="textSecondary">
+            Nome
+          </ThemedText>
+          <ThemedText>{fullName ?? '—'}</ThemedText>
+        </View>
+        <View style={styles.field}>
+          <ThemedText type="small" themeColor="textSecondary">
+            E-mail
+          </ThemedText>
+          <ThemedText>{user?.email ?? '—'}</ThemedText>
+        </View>
+      </Card>
+
+      <Button title="Sair da conta" icon="logout" variant="danger" onPress={handleSignOut} />
     </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  card: {
-    padding: Spacing.four,
-    borderRadius: Spacing.four,
-    gap: Spacing.one,
-  },
-  spaced: {
-    marginTop: Spacing.three,
+  field: {
+    gap: Spacing.half,
   },
 });

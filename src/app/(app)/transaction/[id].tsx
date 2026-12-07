@@ -5,6 +5,7 @@ import { ActivityIndicator } from 'react-native';
 import { FormError } from '@/components/form-error';
 import { Screen } from '@/components/screen';
 import { TransactionForm } from '@/components/transaction-form';
+import { useTheme } from '@/hooks/use-theme';
 import {
   deleteTransaction,
   getTransaction,
@@ -14,6 +15,7 @@ import {
 import { confirmAction } from '@/utils/confirm';
 
 export default function EditTransactionScreen() {
+  const theme = useTheme();
   const { id } = useLocalSearchParams<{ id: string }>();
   const [initial, setInitial] = useState<TransactionInput | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -39,9 +41,9 @@ export default function EditTransactionScreen() {
   }
 
   return (
-    <Screen>
+    <Screen withHeader>
       <FormError message={error} />
-      {!initial && !error ? <ActivityIndicator /> : null}
+      {!initial && !error ? <ActivityIndicator color={theme.text} /> : null}
       {initial ? (
         <TransactionForm
           initial={initial}

@@ -6,7 +6,7 @@ import { createTransaction } from '@/services/transactions';
 
 export default function NewTransactionScreen() {
   return (
-    <Screen>
+    <Screen withHeader>
       <TransactionForm
         submitLabel="Salvar"
         onSubmit={async (input) => {

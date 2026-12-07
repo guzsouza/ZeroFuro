@@ -1,7 +1,8 @@
 import { Pressable, StyleSheet } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
-import { Spacing } from '@/constants/theme';
+import { Icon, type IconName } from '@/components/ui/icon';
+import { Radius, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 
 type ChipProps = {
@@ -10,25 +11,32 @@ type ChipProps = {
   onPress: () => void;
   /** Color used when selected. Defaults to the primary color. */
   color?: string;
+  icon?: IconName;
 };
 
-export function Chip({ label, selected, onPress, color }: ChipProps) {
+/** Pill-shaped option, used for filters and choices inside forms. */
+export function Chip({ label, selected, onPress, color, icon }: ChipProps) {
   const theme = useTheme();
   const activeColor = color ?? theme.primary;
+  // Colored chips (income/expense) are light in the dark themes, so they get dark text.
+  const selectedText = color && theme.dark ? '#14102E' : theme.onPrimary;
+  const textColor = selected ? selectedText : theme.text;
 
   return (
     <Pressable
       accessibilityRole="button"
       accessibilityState={{ selected }}
       onPress={onPress}
-      style={[
+      style={({ pressed }) => [
         styles.chip,
         {
           backgroundColor: selected ? activeColor : theme.backgroundElement,
           borderColor: selected ? activeColor : theme.border,
         },
+        pressed && styles.pressed,
       ]}>
-      <ThemedText type="small" style={{ color: selected ? theme.onPrimary : theme.text }}>
+      {icon ? <Icon name={icon} color={textColor} size={16} /> : null}
+      <ThemedText type="small" style={{ color: textColor }}>
         {label}
       </ThemedText>
     </Pressable>
@@ -37,9 +45,17 @@ export function Chip({ label, selected, onPress, color }: ChipProps) {
 
 const styles = StyleSheet.create({
   chip: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: Spacing.one,
+    minHeight: 40,
     paddingVertical: Spacing.two,
     paddingHorizontal: Spacing.three,
-    borderRadius: Spacing.five,
+    borderRadius: Radius.pill,
     borderWidth: 1,
+  },
+  pressed: {
+    opacity: 0.75,
   },
 });

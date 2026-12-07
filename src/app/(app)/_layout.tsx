@@ -1,9 +1,20 @@
 import { Stack } from 'expo-router';
 
-/** Screens for signed-in users: the tabs, plus the transaction form opened as a modal. */
+import { useTheme } from '@/hooks/use-theme';
+
+/** Screens for signed-in users: the tabs, plus the forms opened as modals. */
 export default function AppLayout() {
+  const theme = useTheme();
+
   return (
-    <Stack>
+    <Stack
+      screenOptions={{
+        headerStyle: { backgroundColor: theme.background },
+        headerTintColor: theme.text,
+        headerTitleStyle: { color: theme.text },
+        headerShadowVisible: false,
+        contentStyle: { backgroundColor: theme.background },
+      }}>
       <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
       <Stack.Screen
         name="transaction/new"

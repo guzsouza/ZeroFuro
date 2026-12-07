@@ -1,18 +1,39 @@
 import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
-import { ActivityIndicator, StyleSheet, useColorScheme } from 'react-native';
+import { StatusBar } from 'expo-status-bar';
+import { useMemo } from 'react';
+import { ActivityIndicator, StyleSheet } from 'react-native';
 
 import { AnimatedSplashOverlay } from '@/components/animated-icon';
 import { ThemedView } from '@/components/themed-view';
 import { AuthProvider, useAuth } from '@/context/auth';
+import { useTheme } from '@/hooks/use-theme';
 
 SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
-  const colorScheme = useColorScheme();
+  const theme = useTheme();
+
+  // Colors used by the navigator itself (headers, screen background, back button).
+  const navigationTheme = useMemo(() => {
+    const base = theme.dark ? DarkTheme : DefaultTheme;
+    return {
+      ...base,
+      colors: {
+        ...base.colors,
+        primary: theme.link,
+        background: theme.background,
+        card: theme.background,
+        text: theme.text,
+        border: theme.border,
+        notification: theme.expense,
+      },
+    };
+  }, [theme]);
 
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
+    <ThemeProvider value={navigationTheme}>
+      <StatusBar style={theme.dark ? 'light' : 'dark'} />
       <AuthProvider>
         <RootNavigator />
       </AuthProvider>
@@ -28,11 +49,12 @@ export default function RootLayout() {
  */
 function RootNavigator() {
   const { session, isLoading } = useAuth();
+  const theme = useTheme();
 
   if (isLoading) {
     return (
       <ThemedView style={styles.loading}>
-        <ActivityIndicator />
+        <ActivityIndicator color={theme.text} />
       </ThemedView>
     );
   }

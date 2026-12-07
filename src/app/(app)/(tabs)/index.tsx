@@ -6,9 +6,13 @@ import { FormError } from '@/components/form-error';
 import { MonthSelector } from '@/components/month-selector';
 import { Screen } from '@/components/screen';
 import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
 import { TransactionItem } from '@/components/transaction-item';
 import { Button } from '@/components/ui/button';
+import { Card } from '@/components/ui/card';
+import { Icon } from '@/components/ui/icon';
+import { ProgressBar } from '@/components/ui/progress-bar';
+import { SectionHeader } from '@/components/ui/section-header';
+import { StateMessage } from '@/components/ui/state-message';
 import { Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { useTransactions } from '@/hooks/use-transactions';
@@ -25,80 +29,84 @@ export default function HomeScreen() {
   // Totals only change when the list changes.
   const summary = useMemo(() => summarize(transactions), [transactions]);
   const biggestExpense = summary.expensesByCategory[0]?.total ?? 0;
+  const balanceText = formatCurrency(summary.balance);
 
   return (
     <Screen withTabBar>
-      <ThemedText type="subtitle">Resumo</ThemedText>
-      <MonthSelector value={month} onChange={setMonth} />
-
-      <ThemedView type="backgroundElement" style={styles.balanceCard}>
-        <ThemedText type="small" themeColor="textSecondary">
-          Saldo do mês
-        </ThemedText>
+      <View style={styles.hero}>
+        <ThemedText type="label">Saldo do mês</ThemedText>
         <ThemedText
-          type="subtitle"
-          style={{ color: summary.balance < 0 ? theme.expense : theme.text }}>
-          {formatCurrency(summary.balance)}
+          type="display"
+          accessibilityRole="header"
+          style={[
+            styles.center,
+            balanceText.length > 13 && styles.longAmount,
+            summary.balance < 0 && { color: theme.expense },
+          ]}>
+          {balanceText}
         </ThemedText>
-      </ThemedView>
-
-      <View style={styles.row}>
-        <ThemedView type="backgroundElement" style={styles.smallCard}>
-          <ThemedText type="small" themeColor="textSecondary">
-            Receitas
-          </ThemedText>
-          <ThemedText type="smallBold" style={{ color: theme.income }}>
-            {formatCurrency(summary.income)}
-          </ThemedText>
-        </ThemedView>
-        <ThemedView type="backgroundElement" style={styles.smallCard}>
-          <ThemedText type="small" themeColor="textSecondary">
-            Despesas
-          </ThemedText>
-          <ThemedText type="smallBold" style={{ color: theme.expense }}>
-            {formatCurrency(summary.expense)}
-          </ThemedText>
-        </ThemedView>
+        <View style={styles.heroLine}>
+          <View style={styles.heroItem}>
+            <Icon name="income" color={theme.income} size={14} />
+            <ThemedText type="small" themeColor="textSecondary">
+              Receitas{' '}
+              <ThemedText type="smallBold" style={{ color: theme.income }}>
+                {formatCurrency(summary.income)}
+              </ThemedText>
+            </ThemedText>
+          </View>
+          <View style={styles.heroItem}>
+            <Icon name="expense" color={theme.expense} size={14} />
+            <ThemedText type="small" themeColor="textSecondary">
+              Despesas{' '}
+              <ThemedText type="smallBold" style={{ color: theme.expense }}>
+                {formatCurrency(summary.expense)}
+              </ThemedText>
+            </ThemedText>
+          </View>
+        </View>
       </View>
 
-      <Button title="+ Nova transação" onPress={() => router.push('/transaction/new')} />
+      <MonthSelector value={month} onChange={setMonth} />
+
+      <Button title="Nova transação" icon="add" onPress={() => router.push('/transaction/new')} />
 
       <FormError message={error} />
-      {loading ? <ActivityIndicator /> : null}
+      {loading ? <ActivityIndicator color={theme.text} /> : null}
 
       {summary.expensesByCategory.length > 0 ? (
-        <View style={styles.section}>
-          <ThemedText type="smallBold">Despesas por categoria</ThemedText>
+        <Card label="Despesas por categoria" icon="chart">
           {summary.expensesByCategory.map((item) => (
             <View key={item.name} style={styles.categoryRow}>
               <View style={styles.categoryLabel}>
-                <ThemedText type="small">{item.name}</ThemedText>
+                <ThemedText type="small" numberOfLines={1} style={styles.flex}>
+                  {item.name}
+                </ThemedText>
                 <ThemedText type="small" themeColor="textSecondary">
                   {formatCurrency(item.total)}
                 </ThemedText>
               </View>
-              <View style={[styles.barTrack, { backgroundColor: theme.backgroundElement }]}>
-                <View
-                  style={[
-                    styles.barFill,
-                    {
-                      backgroundColor: theme.expense,
-                      width: `${(item.total / biggestExpense) * 100}%`,
-                    },
-                  ]}
-                />
-              </View>
+              <ProgressBar value={biggestExpense > 0 ? item.total / biggestExpense : 0} />
             </View>
           ))}
-        </View>
+        </Card>
       ) : null}
 
       <View style={styles.section}>
-        <ThemedText type="smallBold">Últimas transações</ThemedText>
-        {!loading && transactions.length === 0 ? (
-          <ThemedText type="small" themeColor="textSecondary">
-            Nenhuma transação neste mês. Toque em “Nova transação” para começar.
-          </ThemedText>
+        <SectionHeader
+          title="Últimas transações"
+          icon="history"
+          actionLabel="Ver todas"
+          onAction={() => router.push('/transactions')}
+        />
+        {!loading && !error && transactions.length === 0 ? (
+          <Card>
+            <StateMessage
+              icon="wallet"
+              title="Nenhuma transação neste mês"
+              message="Toque em “Nova transação” para registrar uma venda ou despesa."
+            />
+          </Card>
         ) : null}
         {transactions.slice(0, RECENT_COUNT).map((t) => (
           <TransactionItem
@@ -113,19 +121,30 @@ export default function HomeScreen() {
 }
 
 const styles = StyleSheet.create({
-  balanceCard: {
-    padding: Spacing.four,
-    borderRadius: Spacing.four,
+  hero: {
+    alignItems: 'center',
     gap: Spacing.one,
+    paddingTop: Spacing.three,
+    paddingBottom: Spacing.two,
   },
-  row: {
+  center: {
+    textAlign: 'center',
+  },
+  // Big balances ("R$ 123.456,78") get a smaller size so they fit on phones.
+  longAmount: {
+    fontSize: 40,
+    lineHeight: 48,
+  },
+  heroLine: {
     flexDirection: 'row',
-    gap: Spacing.three,
+    flexWrap: 'wrap',
+    justifyContent: 'center',
+    columnGap: Spacing.three,
+    rowGap: Spacing.one,
   },
-  smallCard: {
-    flex: 1,
-    padding: Spacing.three,
-    borderRadius: Spacing.three,
+  heroItem: {
+    flexDirection: 'row',
+    alignItems: 'center',
     gap: Spacing.one,
   },
   section: {
@@ -137,14 +156,9 @@ const styles = StyleSheet.create({
   categoryLabel: {
     flexDirection: 'row',
     justifyContent: 'space-between',
+    gap: Spacing.two,
   },
-  barTrack: {
-    height: 8,
-    borderRadius: 4,
-    overflow: 'hidden',
-  },
-  barFill: {
-    height: '100%',
-    borderRadius: 4,
+  flex: {
+    flex: 1,
   },
 });

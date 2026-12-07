@@ -140,7 +140,7 @@ const styles = StyleSheet.create({
   },
   splashOverlay: {
     ...StyleSheet.absoluteFill,
-    backgroundColor: '#208AEF',
+    backgroundColor: '#4C3BA0',
     alignItems: 'center',
     justifyContent: 'center',
     zIndex: 1000,
