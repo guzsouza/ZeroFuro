@@ -16,6 +16,7 @@ const ICONS = {
   settings: symbol('gearshape.fill', 'settings'),
   add: symbol('plus', 'add'),
   remove: symbol('minus', 'remove'),
+  close: symbol('xmark.circle.fill', 'close'),
   edit: symbol('pencil', 'edit'),
   delete: symbol('trash', 'delete'),
   search: symbol('magnifyingglass', 'search'),
