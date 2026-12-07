@@ -105,3 +105,15 @@ export function formatQuantity(value: number, unit?: string) {
 export function quantityToInput(value: number) {
   return String(Number(value)).replace('.', ',');
 }
+
+/**
+ * Products that need restocking, most urgent first: out of stock, then the
+ * ones furthest below their minimum. Used by the low stock alert.
+ */
+export function productsToRestock<T extends StockItem>(products: T[], limit?: number): T[] {
+  const urgency = (p: T) => (Number(p.min_quantity) > 0 ? Number(p.quantity) / Number(p.min_quantity) : 0);
+  const sorted = products
+    .filter(needsRestock)
+    .sort((a, b) => urgency(a) - urgency(b) || a.name.localeCompare(b.name, 'pt-BR'));
+  return limit === undefined ? sorted : sorted.slice(0, limit);
+}

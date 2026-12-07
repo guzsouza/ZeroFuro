@@ -3,6 +3,7 @@ import { useMemo, useState } from 'react';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
 
 import { FormError } from '@/components/form-error';
+import { LowStockCard } from '@/components/low-stock-card';
 import { MonthSelector } from '@/components/month-selector';
 import { Screen } from '@/components/screen';
 import { ThemedText } from '@/components/themed-text';
@@ -14,17 +15,23 @@ import { ProgressBar } from '@/components/ui/progress-bar';
 import { SectionHeader } from '@/components/ui/section-header';
 import { StateMessage } from '@/components/ui/state-message';
 import { Spacing } from '@/constants/theme';
+import { useFocusData } from '@/hooks/use-focus-data';
 import { useTheme } from '@/hooks/use-theme';
 import { useTransactions } from '@/hooks/use-transactions';
+import { listProducts } from '@/services/products';
 import { summarize } from '@/services/transactions';
+import type { Product } from '@/types/database';
 import { currentMonth, formatCurrency } from '@/utils/format';
 
 const RECENT_COUNT = 5;
+const NO_PRODUCTS: Product[] = [];
 
 export default function HomeScreen() {
   const theme = useTheme();
   const [month, setMonth] = useState(currentMonth);
   const { transactions, loading, error } = useTransactions({ month });
+  // If the inventory cannot be loaded, the home screen simply shows no alert.
+  const { data: products } = useFocusData(listProducts, NO_PRODUCTS);
 
   // Totals only change when the list changes.
   const summary = useMemo(() => summarize(transactions), [transactions]);
@@ -70,6 +77,8 @@ export default function HomeScreen() {
       <MonthSelector value={month} onChange={setMonth} />
 
       <Button title="Nova transação" icon="add" onPress={() => router.push('/transaction/new')} />
+
+      <LowStockCard products={products} />
 
       <FormError message={error} />
       {loading ? <ActivityIndicator color={theme.text} /> : null}
