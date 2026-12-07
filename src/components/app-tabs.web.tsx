@@ -57,6 +57,11 @@ export default function AppTabs() {
               Estoque
             </TabButton>
           </TabTrigger>
+          <TabTrigger name="reports" href="/reports" asChild>
+            <TabButton icon="reports" compact={compact}>
+              Relatórios
+            </TabButton>
+          </TabTrigger>
           <TabTrigger name="settings" href="/settings" asChild>
             <TabButton icon="settings" compact={compact}>
               Ajustes

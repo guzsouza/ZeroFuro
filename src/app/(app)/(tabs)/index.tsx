@@ -19,9 +19,9 @@ import { useFocusData } from '@/hooks/use-focus-data';
 import { useTheme } from '@/hooks/use-theme';
 import { useTransactions } from '@/hooks/use-transactions';
 import { listProducts } from '@/services/products';
-import { summarize } from '@/services/transactions';
 import type { Product } from '@/types/database';
 import { currentMonth, formatCurrency } from '@/utils/format';
+import { summarize } from '@/utils/reports';
 
 const RECENT_COUNT = 5;
 const NO_PRODUCTS: Product[] = [];

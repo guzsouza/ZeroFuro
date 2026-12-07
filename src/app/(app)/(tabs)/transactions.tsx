@@ -15,9 +15,9 @@ import { Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { useTransactions } from '@/hooks/use-transactions';
 import { listCategories } from '@/services/categories';
-import { summarize } from '@/services/transactions';
 import type { Category } from '@/types/database';
 import { currentMonth, formatCurrency } from '@/utils/format';
+import { summarize } from '@/utils/reports';
 
 export default function TransactionsScreen() {
   const theme = useTheme();

@@ -40,6 +40,21 @@ export async function listTransactions({
   return data as TransactionWithCategory[];
 }
 
+/** Transactions between two ISO dates (inclusive), oldest first. Used by the reports. */
+export async function listTransactionsBetween(
+  start: string,
+  end: string,
+): Promise<TransactionWithCategory[]> {
+  const { data, error } = await supabase
+    .from('transactions')
+    .select(SELECT_WITH_CATEGORY)
+    .gte('date', start)
+    .lte('date', end)
+    .order('date', { ascending: true });
+  if (error) throw error;
+  return data as TransactionWithCategory[];
+}
+
 export async function getTransaction(id: string): Promise<TransactionWithCategory> {
   const { data, error } = await supabase
     .from('transactions')
@@ -69,36 +84,4 @@ export async function updateTransaction(id: string, input: TransactionInput) {
 export async function deleteTransaction(id: string) {
   const { error } = await supabase.from('transactions').delete().eq('id', id);
   if (error) throw error;
-}
-
-export type MonthSummary = {
-  income: number;
-  expense: number;
-  balance: number;
-  /** Expenses grouped by category, biggest first. */
-  expensesByCategory: { name: string; total: number }[];
-};
-
-/** Totals are computed in the app from the month's transactions. */
-export function summarize(transactions: TransactionWithCategory[]): MonthSummary {
-  let income = 0;
-  let expense = 0;
-  const byCategory = new Map<string, number>();
-
-  for (const t of transactions) {
-    const amount = Number(t.amount);
-    if (t.type === 'income') {
-      income += amount;
-    } else {
-      expense += amount;
-      const name = t.category?.name ?? 'Sem categoria';
-      byCategory.set(name, (byCategory.get(name) ?? 0) + amount);
-    }
-  }
-
-  const expensesByCategory = [...byCategory.entries()]
-    .map(([name, total]) => ({ name, total }))
-    .sort((a, b) => b.total - a.total);
-
-  return { income, expense, balance: income - expense, expensesByCategory };
 }
