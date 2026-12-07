@@ -24,8 +24,9 @@ export function Chip({ label, selected, onPress, color, icon }: ChipProps) {
 
   return (
     <Pressable
-      accessibilityRole="button"
-      accessibilityState={{ selected }}
+      // Chips are single choices inside a group (type, unit, filter), like radio buttons.
+      accessibilityRole="radio"
+      aria-checked={selected}
       onPress={onPress}
       style={({ pressed }) => [
         styles.chip,

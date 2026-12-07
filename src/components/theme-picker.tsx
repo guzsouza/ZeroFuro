@@ -21,7 +21,7 @@ export function ThemePicker() {
           <Pressable
             key={option.name}
             accessibilityRole="radio"
-            accessibilityState={{ checked: isSelected }}
+            aria-checked={isSelected}
             accessibilityLabel={`Tema ${option.label}`}
             onPress={() => setThemeName(option.name)}
             style={({ pressed }) => [
